@@ -9,10 +9,67 @@
     <meta name="description"
           content="{{ seo_description }}">
 
+        <!-- Canonical URL -->
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <!-- Multilingual SEO -->
+    {% for language, url in hreflang.items() %}
+    <link rel="alternate"
+          hreflang="{{ language }}"
+          href="{{ url }}">
+    {% endfor %}
+
+    <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ seo_title }}">
     <meta property="og:description"
           content="{{ seo_description }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:site_name" content="Bilingual Journal">
+
+    <meta property="og:locale"
+          content="{{ 'fa_IR' if lang == 'fa' else 'en_US' }}">
+
+    <meta property="og:locale:alternate"
+          content="{{ 'en_US' if lang == 'fa' else 'fa_IR' }}">
+
+    {% if date %}
+    <meta property="article:published_time"
+          content="{{ date }}">
+    {% endif %}
+
+    {% if category %}
+    <meta property="article:section"
+          content="{{ category }}">
+    {% endif %}
+
+    {% for tag in tags %}
+    <meta property="article:tag" content="{{ tag }}">
+    {% endfor %}
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card"
+          content="{{ 'summary_large_image' if image else 'summary' }}">
+
+    <meta name="twitter:title"
+          content="{{ seo_title }}">
+
+    <meta name="twitter:description"
+          content="{{ seo_description }}">
+
+    <!-- Featured image metadata -->
+    {% if image %}
+    <meta property="og:image" content="{{ image }}">
+    <meta property="og:image:alt" content="{{ image_alt }}">
+    <meta name="twitter:image" content="{{ image }}">
+    <meta name="twitter:image:alt" content="{{ image_alt }}">
+    {% endif %}
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+        {{ schema_json | safe }}
+    </script>
+
 
     <style>
         :root {

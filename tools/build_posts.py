@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import markdown
+import bleach
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from seo_utils import (
@@ -27,13 +28,51 @@ TEMPLATES_DIR = ROOT / "templates"
 
 
 def render_markdown(text):
-    return markdown.markdown(
+    html = markdown.markdown(
         text or "",
         extensions=[
             "extra",
             "sane_lists",
             "toc"
         ]
+    )
+
+    allowed_tags = [
+        "p", "br", "hr",
+        "h1", "h2", "h3", "h4", "h5", "h6",
+        "strong", "em", "b", "i",
+        "ul", "ol", "li",
+        "blockquote", "pre", "code",
+        "a", "img",
+        "table", "thead", "tbody",
+        "tr", "th", "td",
+        "div", "span", "sup", "sub",
+        "dl", "dt", "dd"
+    ]
+
+    allowed_attributes = {
+        "a": ["href", "title"],
+        "img": ["src", "alt", "title", "width", "height"],
+        "ol": ["start"],
+        "code": ["class"],
+        "div": ["class", "id"],
+        "span": ["class", "id"],
+        "li": ["id"],
+        "h1": ["id"],
+        "h2": ["id"],
+        "h3": ["id"],
+        "h4": ["id"],
+        "h5": ["id"],
+        "h6": ["id"]
+    }
+
+    return bleach.clean(
+        html,
+        tags=allowed_tags,
+        attributes=allowed_attributes,
+        protocols=["http", "https", "mailto"],
+        strip=True,
+        strip_comments=True
     )
 
 

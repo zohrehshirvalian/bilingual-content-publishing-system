@@ -5,3 +5,4 @@ protobuf
 Markdown
 Jinja2
 PyYAML
+bleach>=6.2.0,<7.0.0

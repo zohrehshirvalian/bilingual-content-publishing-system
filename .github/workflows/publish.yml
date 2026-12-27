@@ -7,11 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-permissions:
   contents: read
-  pages: write
-  id-token: write
-
 
 concurrency:
   group: bilingual-publishing
@@ -23,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
+    permissions:
+      contents: read
+      pages: read
+
     env:
       SITE_URL: ${{ vars.SITE_URL || 'https://zohrehshirvalian.github.io/bilingual-content-publishing-system' }}
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
@@ -31,6 +31,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -72,6 +75,7 @@ jobs:
           import xml.etree.ElementTree as ET
 
           root = Path("dist")
+
           data = json.loads(
               Path("build/posts.json").read_text(
                   encoding="utf-8"
@@ -85,18 +89,19 @@ jobs:
 
           assert posts, "No published articles to test"
 
+          assert (root / "index.html").is_file()
           assert (root / "sitemap.xml").is_file()
           assert (root / "robots.txt").is_file()
 
           sitemap = ET.parse(root / "sitemap.xml")
+
           ns = {
               "s": "http://www.sitemaps.org/schemas/sitemap/0.9"
           }
 
           urls = sitemap.findall("s:url", ns)
-          assert len(urls) == len(posts) * 2 + 1
-          assert (root / "index.html").is_file()
 
+          assert len(urls) == len(posts) * 2 + 1
 
           for post in posts:
               for lang in ("fa", "en"):
@@ -128,26 +133,29 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      - name: Build summary
-        run: |
-          echo "## Bilingual Publishing Pipeline" >> "$GITHUB_STEP_SUMMARY"
-          echo "- AI translation completed" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Bilingual pages generated" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Technical SEO files generated" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Basic validation passed" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Website artifact available" >> "$GITHUB_STEP_SUMMARY"
-                - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
 
+      - name: Build summary
+        run: |
+          echo "## Bilingual Publishing Pipeline" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Content processing completed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Dynamic homepage generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Bilingual article pages generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Technical SEO files generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Basic validation passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Website ready for deployment" >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
     name: Deploy Live Demo
     needs: build
     runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
 
     environment:
       name: github-pages
@@ -157,4 +165,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

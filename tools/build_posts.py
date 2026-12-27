@@ -68,6 +68,8 @@ def build(base_url):
     generated = 0
     seen_slugs = set()
     sitemap_pages = []
+    published_posts = []
+
 
     for post in data.get("posts", []):
 
@@ -98,7 +100,10 @@ def build(base_url):
             post.get("author") or "Zohreh Shirvalian"
         )
 
+        published_posts.append(post)
+
         for lang in ("fa", "en"):
+
 
             english = lang == "en"
             suffix = "_en" if english else ""
@@ -169,6 +174,33 @@ def build(base_url):
             generated += 1
 
             print(f"Generated: {canonical_path}")
+
+        # Generate dynamic homepage
+    homepage_template = env.get_template("index.html")
+
+    published_posts.sort(
+        key=lambda post: post.get("date") or "",
+        reverse=True
+    )
+
+    homepage_html = homepage_template.render(
+        posts=published_posts,
+        base_url=base_url
+    )
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    (OUTPUT_DIR / "index.html").write_text(
+        homepage_html,
+        encoding="utf-8"
+    )
+
+    print("Generated: homepage index.html")
+
+    # Include homepage in XML sitemap
+    sitemap_pages.insert(0, {
+        "url": base_url.rstrip("/") + "/"
+    })
 
     generate_sitemap(
         pages=sitemap_pages,

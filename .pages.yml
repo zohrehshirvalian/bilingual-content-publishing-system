@@ -1,0 +1,94 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: Articles
+    type: file
+    path: data/posts.json
+    fields:
+      - name: posts
+        label: Articles
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Persian Title
+            type: string
+            required: true
+
+          - name: title_en
+            label: English Title
+            type: string
+
+          - name: slug
+            label: URL Slug
+            type: string
+            required: true
+
+          - name: date
+            label: Publication Date
+            type: date
+            required: true
+
+          - name: category
+            label: Category
+            type: select
+            options:
+              values:
+                - technology
+                - politics
+                - economics
+                - sociology
+                - research
+                - other
+
+          - name: status
+            label: Publication Status
+            type: select
+            options:
+              values:
+                - draft
+                - published
+
+          - name: author
+            label: Author
+            type: string
+
+          - name: summary
+            label: Persian Summary
+            type: text
+
+          - name: summary_en
+            label: English Summary
+            type: text
+
+          - name: body
+            label: Persian Content
+            type: rich-text
+
+          - name: body_en
+            label: English Content
+            type: rich-text
+
+          - name: image
+            label: Featured Image
+            type: image
+
+          - name: image_alt
+            label: Image Alt Text
+            type: string
+
+          - name: seo_title
+            label: SEO Title
+            type: string
+
+          - name: seo_description
+            label: Meta Description
+            type: text
+
+          - name: tags
+            label: Tags
+            type: string
+            list: true

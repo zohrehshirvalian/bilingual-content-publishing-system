@@ -1,0 +1,132 @@
+name: Bilingual Content Publishing Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bilingual-publishing
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Translate, Build and Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://zohrehshirvalian.github.io/bilingual-content-publishing-system' }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore AI model and translation cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: bilingual-cache-v1-${{ hashFiles('data/posts.json', 'requirements.txt', 'tools/translate_posts.py', 'tools/setup_translator.py') }}
+          restore-keys: |
+            bilingual-cache-v1-
+
+      - name: Set up translation engine
+        run: python tools/setup_translator.py
+
+      - name: Validate source content
+        run: python -m json.tool data/posts.json > /dev/null
+
+      - name: Translate published articles
+        run: python tools/translate_posts.py
+
+      - name: Generate bilingual website
+        run: |
+          python tools/build_posts.py --base-url "$SITE_URL"
+
+      - name: Validate generated website
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          root = Path("dist")
+          data = json.loads(
+              Path("build/posts.json").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          posts = [
+              post for post in data.get("posts", [])
+              if post.get("status") == "published"
+          ]
+
+          assert posts, "No published articles to test"
+
+          assert (root / "sitemap.xml").is_file()
+          assert (root / "robots.txt").is_file()
+
+          sitemap = ET.parse(root / "sitemap.xml")
+          ns = {
+              "s": "http://www.sitemaps.org/schemas/sitemap/0.9"
+          }
+
+          urls = sitemap.findall("s:url", ns)
+          assert len(urls) == len(posts) * 2
+
+          for post in posts:
+              for lang in ("fa", "en"):
+                  page = (
+                      root / lang / "articles"
+                      / post["slug"] / "index.html"
+                  )
+
+                  assert page.is_file(), f"Missing page: {page}"
+
+                  html = page.read_text(encoding="utf-8")
+
+                  assert f'lang="{lang}"' in html
+                  assert 'rel="canonical"' in html
+                  assert 'hreflang="fa"' in html
+                  assert 'hreflang="en"' in html
+                  assert 'application/ld+json' in html
+
+                  print(f"Validated: {page}")
+
+          print("All basic publishing checks passed.")
+          PY
+
+      - name: Upload generated website
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilingual-website
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Build summary
+        run: |
+          echo "## Bilingual Publishing Pipeline" >> "$GITHUB_STEP_SUMMARY"
+          echo "- AI translation completed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Bilingual pages generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Technical SEO files generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Basic validation passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Website artifact available" >> "$GITHUB_STEP_SUMMARY"

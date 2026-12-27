@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ seo_title }}</title>
+    <meta name="description"
+          content="{{ seo_description }}">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ seo_title }}">
+    <meta property="og:description"
+          content="{{ seo_description }}">
+
+    <style>
+        :root {
+            --primary: #754EC6;
+            --primary-dark: #57369D;
+            --background: #F7F5FC;
+            --surface: #FFFFFF;
+            --text: #252239;
+            --muted: #777386;
+            --border: #E8E2F2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.9;
+        }
+
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0;
+            background: var(--primary);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: auto;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--primary);
+            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        article {
+            max-width: 860px;
+            margin: 15px auto 60px;
+            padding: 48px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 15px 50px #3322550A;
+        }
+
+        .category {
+            display: inline-block;
+            background: #F0E9FC;
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 42px);
+            line-height: 1.5;
+            margin: 20px 0;
+        }
+
+        .metadata {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            padding: 20px;
+            border-inline-start: 4px solid var(--primary);
+            background: var(--background);
+            border-radius: 10px;
+            margin-bottom: 32px;
+        }
+
+        .content {
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .content h2 {
+            margin-top: 40px;
+            color: var(--primary-dark);
+            font-size: 26px;
+        }
+
+        .content h3 {
+            font-size: 21px;
+        }
+
+        .content a {
+            color: var(--primary);
+            text-underline-offset: 4px;
+        }
+
+        .content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .content pre {
+            overflow-x: auto;
+            background: #F4F1F8;
+            padding: 20px;
+            border-radius: 12px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .content table {
+            display: block;
+            overflow-x: auto;
+            border-collapse: collapse;
+            max-width: 100%;
+        }
+
+        .content th,
+        .content td {
+            border: 1px solid var(--border);
+            padding: 10px;
+        }
+
+        .content blockquote {
+            margin-inline: 0;
+            padding: 15px 20px;
+            border-inline-start: 4px solid var(--primary);
+            background: var(--background);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 30px;
+        }
+
+        .tag {
+            background: var(--background);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .article-footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 16px;
+            }
+
+            article {
+                margin: 10px 12px 30px;
+                padding: 22px;
+                border-radius: 18px;
+            }
+
+            .content {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+    <span class="brand">
+        {% if lang == "fa" %}
+            مجله دوزبانه
+        {% else %}
+            Bilingual Journal
+        {% endif %}
+    </span>
+
+    <a class="button"
+       href="{{ alternate_url }}"
+       hreflang="{{ 'en' if lang == 'fa' else 'fa' }}">
+        {{ "English" if lang == "fa" else "فارسی" }}
+    </a>
+</nav>
+
+<main>
+    <article>
+
+        {% if category %}
+        <span class="category">{{ category }}</span>
+        {% endif %}
+
+        <h1>{{ title }}</h1>
+
+        <div class="metadata">
+            <span>{{ author }}</span>
+            <time datetime="{{ date }}">{{ date }}</time>
+
+            <span>
+                {{ reading_time }}
+                {{ "دقیقه مطالعه" if lang == "fa"
+                   else "min read" }}
+            </span>
+        </div>
+
+        {% if image %}
+        <img class="featured-image"
+             src="{{ image }}"
+             alt="{{ image_alt }}">
+        {% endif %}
+
+        {% if summary %}
+        <div class="summary">{{ summary }}</div>
+        {% endif %}
+
+        <div class="content">
+            {{ content | safe }}
+        </div>
+
+        {% if tags %}
+        <div class="tags">
+            {% for tag in tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="article-footer">
+            <strong>{{ author }}</strong>
+
+            <button class="button"
+                    id="share"
+                    type="button"
+                    aria-live="polite">
+                {{ "کپی لینک مقاله" if lang == "fa"
+                   else "Copy article link" }}
+            </button>
+        </div>
+
+    </article>
+</main>
+
+<footer>
+    Powered by Bilingual Content Publishing System
+</footer>
+
+<script>
+    const progress = document.getElementById("progress");
+
+    function updateProgress() {
+        const height =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const percent = height > 0
+            ? Math.min(100, Math.max(0,
+                window.scrollY / height * 100))
+            : 100;
+
+        progress.style.width = percent + "%";
+    }
+
+    window.addEventListener(
+        "scroll", updateProgress, { passive: true }
+    );
+
+    window.addEventListener("resize", updateProgress);
+
+    updateProgress();
+
+    const share = document.getElementById("share");
+    const originalLabel = share.textContent;
+
+    share.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(
+                window.location.href
+            );
+
+            share.textContent =
+                document.documentElement.lang === "fa"
+                ? "لینک کپی شد!"
+                : "Link copied!";
+
+            setTimeout(() => {
+                share.textContent = originalLabel;
+            }, 2000);
+
+        } catch {
+            window.prompt(
+                "Copy link:",
+                window.location.href
+            );
+        }
+    });
+</script>
+
+</body>
+</html>

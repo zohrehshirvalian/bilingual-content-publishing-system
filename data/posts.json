@@ -1,0 +1,26 @@
+{
+  "posts": [
+    {
+      "title": "نمونه مقاله فارسی",
+      "title_en": "Sample Persian Article",
+      "slug": "sample-article",
+      "date": "2026-12-27",
+      "category": "technology",
+      "status": "published",
+      "author": "Demo Author",
+      "summary": "این یک مقاله نمونه برای سیستم انتشار دوزبانه است.",
+      "summary_en": "A sample article for the bilingual publishing system.",
+      "body": "## مقدمه\n\nاین سیستم امکان انتشار محتوای دوزبانه را فراهم می‌کند.",
+      "body_en": "## Introduction\n\nThis system enables bilingual content publishing.",
+      "image": "",
+      "image_alt": "",
+      "seo_title": "نمونه مقاله فارسی",
+      "seo_description": "نمونه‌ای از انتشار خودکار محتوای دوزبانه.",
+      "tags": [
+        "automation",
+        "technology",
+        "publishing"
+      ]
+    }
+  ]
+}

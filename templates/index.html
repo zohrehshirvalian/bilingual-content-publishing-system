@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bilingual Content Publishing System | Zohreh Shirvalian</title>
+
+    <meta name="description"
+          content="A bilingual publishing system integrating AI translation, content automation, static website generation and technical SEO.">
+
+    <link rel="canonical" href="{{ base_url }}/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title"
+          content="Bilingual Content Publishing System">
+    <meta property="og:description"
+          content="AI Translation, Content Automation and Technical SEO">
+    <meta property="og:url" content="{{ base_url }}/">
+
+    <style>
+        :root {
+            --primary: #754EC6;
+            --dark: #252239;
+            --muted: #777386;
+            --background: #F7F5FC;
+            --surface: #FFFFFF;
+            --border: #E8E2F2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            color: var(--dark);
+            background: var(--background);
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--primary);
+        }
+
+        nav {
+            max-width: 1180px;
+            margin: auto;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1180px;
+            padding: 24px;
+            margin: auto;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 90px 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            background: radial-gradient(
+                ellipse at top right,
+                #E6D9FF,
+                #FFFFFF 65%
+            );
+            animation: fadeIn .7s ease;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin: 25px auto;
+            max-width: 850px;
+        }
+
+        .gradient-text {
+            color: var(--primary);
+            background: linear-gradient(
+                90deg, #754EC6, #A38AE3
+            );
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 24px auto;
+            font-size: 17px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            background: white;
+            transition: .2s ease;
+        }
+
+        .button.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #754EC620;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 25px 0 60px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--primary);
+            font-size: 30px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .section-heading {
+            margin-top: 65px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            transition: .25s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #F0E9FC;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .feature h3 {
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .filter {
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 8px 18px;
+            background: white;
+            color: var(--primary);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .filter.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .article-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            transition: .2s ease;
+        }
+
+        .article-card[hidden] {
+            display: none;
+        }
+
+        .article-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px #754EC610;
+        }
+
+        .language {
+            display: inline-block;
+            background: #F0E9FC;
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 11px;
+        }
+
+        .article-card h3 {
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        .article-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .article-card a {
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .about {
+            margin: 70px 0 30px;
+            background: #EEE7FA;
+            border-radius: 24px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 14px;
+            }
+
+            nav {
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 55px 20px;
+                border-radius: 22px;
+            }
+
+            .features,
+            .articles {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 8px;
+            }
+
+            .stat {
+                padding: 14px 5px;
+            }
+
+            .stat strong {
+                font-size: 24px;
+            }
+
+            .stat span {
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <span class="brand">BILINGUAL PUBLISHING SYSTEM</span>
+
+    <a class="nav-link"
+       href="https://github.com/zohrehshirvalian/bilingual-content-publishing-system">
+        GitHub
+    </a>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            A PROJECT BY ZOHREH SHIRVALIAN
+        </div>
+
+        <h1>
+            Intelligent
+            <span class="gradient-text">
+                Bilingual Publishing
+            </span>
+        </h1>
+
+        <p>
+            Connecting artificial intelligence,
+            content management, technical SEO
+            and automated publishing in one
+            integrated system.
+        </p>
+
+        <div class="actions">
+
+            <a class="button primary"
+               href="#articles">
+                Explore Articles
+            </a>
+
+            <a class="button"
+               href="https://github.com/zohrehshirvalian/bilingual-content-publishing-system">
+                View Source Code
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="stats" aria-label="Project statistics">
+
+        <div class="stat">
+            <strong>2</strong>
+            <span>Supported Languages</span>
+        </div>
+
+        <div class="stat">
+            <strong>{{ posts | length }}</strong>
+            <span>Published Articles</span>
+        </div>
+
+        <div class="stat">
+            <strong>{{ (posts | length) * 2 }}</strong>
+            <span>Generated Article Pages</span>
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-heading">
+            <h2>System Capabilities</h2>
+            <p>
+                From structured content to
+                SEO-ready bilingual websites.
+            </p>
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">AI</div>
+                <h3>AI Translation</h3>
+                <p>
+                    Persian-to-English translation
+                    powered by NLLB, with Markdown
+                    support and translation caching.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">SEO</div>
+                <h3>Technical SEO</h3>
+                <p>
+                    Automated canonical URLs,
+                    hreflang, structured data,
+                    metadata and XML sitemaps.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">CI</div>
+                <h3>Automation</h3>
+                <p>
+                    Automated content processing,
+                    static page generation and
+                    validation with GitHub Actions.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">CMS</div>
+                <h3>Headless CMS</h3>
+                <p>
+                    Structured JSON content and
+                    Pages CMS configuration for
+                    managing bilingual articles.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">PY</div>
+                <h3>Static Generation</h3>
+                <p>
+                    Python and Jinja2 transform
+                    structured content into
+                    standalone HTML pages.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">FA</div>
+                <h3>Bilingual Experience</h3>
+                <p>
+                    Responsive Persian RTL and
+                    English LTR interfaces with
+                    linked language alternatives.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="articles">
+
+        <div class="section-heading">
+            <h2>Published Articles</h2>
+            <p>
+                Explore the generated bilingual
+                content in action.
+            </p>
+        </div>
+
+        <div class="filters">
+
+            <button type="button"
+                    class="filter active"
+                    data-filter="all"
+                    aria-pressed="true">
+                All
+            </button>
+
+            <button type="button"
+                    class="filter"
+                    data-filter="fa"
+                    aria-pressed="false">
+                فارسی
+            </button>
+
+            <button type="button"
+                    class="filter"
+                    data-filter="en"
+                    aria-pressed="false">
+                English
+            </button>
+
+        </div>
+
+        <div class="articles">
+
+            {% for post in posts %}
+
+            <article class="article-card"
+                     data-lang="fa"
+                     lang="fa"
+                     dir="rtl">
+
+                <span class="language">
+                    فارسی
+                </span>
+
+                <h3>{{ post.title }}</h3>
+
+                <p>{{ post.summary }}</p>
+
+                <p class="date">{{ post.date }}</p>
+
+                <a href="./fa/articles/{{ post.slug }}/">
+                    مطالعه مقاله ←
+                </a>
+
+            </article>
+
+            <article class="article-card"
+                     data-lang="en"
+                     lang="en"
+                     dir="ltr">
+
+                <span class="language">
+                    English
+                </span>
+
+                <h3>{{ post.title_en }}</h3>
+
+                <p>{{ post.summary_en }}</p>
+
+                <p class="date">{{ post.date }}</p>
+
+                <a href="./en/articles/{{ post.slug }}/">
+                    Read Article →
+                </a>
+
+            </article>
+
+            {% else %}
+
+            <p>No published articles yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="about">
+
+        <h2>About the Project</h2>
+
+        <p>
+            Created by Zohreh Shirvalian as a
+            portfolio project exploring the
+            intersection of content strategy,
+            artificial intelligence, technical SEO
+            and digital publishing automation.
+        </p>
+
+        <div class="actions">
+
+            <a class="button primary"
+               href="https://zohrehshirvalian.ir/">
+                Personal Website
+            </a>
+
+            <a class="button"
+               href="https://github.com/zohrehshirvalian">
+                GitHub Profile
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Bilingual Content Publishing System
+    · Zohreh Shirvalian
+</footer>
+
+<script>
+    const filters = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".article-card");
+
+    filters.forEach(button => {
+        button.addEventListener("click", () => {
+
+            const language = button.dataset.filter;
+
+            filters.forEach(item => {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+
+            cards.forEach(card => {
+                card.hidden =
+                    language !== "all" &&
+                    card.dataset.lang !== language;
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

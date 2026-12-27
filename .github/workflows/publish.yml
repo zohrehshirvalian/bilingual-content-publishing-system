@@ -90,7 +90,9 @@ jobs:
           }
 
           urls = sitemap.findall("s:url", ns)
-          assert len(urls) == len(posts) * 2
+          assert len(urls) == len(posts) * 2 + 1
+          assert (root / "index.html").is_file()
+
 
           for post in posts:
               for lang in ("fa", "en"):
